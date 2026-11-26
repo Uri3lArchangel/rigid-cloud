@@ -33,4 +33,4 @@ The interface works with separate, disjoint input and output arrays. It does not
 
 ## Attribution
 
-This is an AI-assisted portfolio implementation, with local correctness and performance checks as documented. It is not presented as prior employer work, a deployed service, or evidence of production usage.
+Portfolio prototype. The local correctness checks and benchmarks are not evidence of production usage.
