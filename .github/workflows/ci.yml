@@ -1,1 +1,15 @@
-
+name: kernel-checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        compiler: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: make CXX=${{ matrix.compiler }} test
+      - run: make CXX=${{ matrix.compiler }} BUILD=build-scalar CPPFLAGS=-DRIGID_SCALAR_ONLY test
+      - run: make CXX=${{ matrix.compiler }} BUILD=build-san CXXFLAGS="-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer" test
