@@ -29,7 +29,11 @@ The benchmark writes CSV with median elapsed time, points per second, logical GB
 - **No padded arrays required:** the SIMD loop stops at the last full eight-point block, then calls the reference for the remaining points. Tests cover sizes 0, 1, 2, 7–9, 15–17, 31–33, 257 and 1009, eight offsets, output guards, exact 90° rotation and a double-precision reference for a dense transform.
 - **Numerics:** no fast-math or FMA contraction in the default build. The test compares finite inputs to a tolerance, while identical-kernel-order results on the benchmark must compare equal. NaN/Inf and overflow behavior are not characterized.
 
-The interface works with separate, disjoint input and output arrays. It does not validate that the caller's matrix is an orthonormal rotation, allocate buffers, parallelize, or include transfer/conversion costs. No CUDA path is included in this version.
+Use disjoint input and output arrays, or reuse the same X, Y, and Z buffers
+for an in-place transform to avoid a second point cloud allocation. The axes
+must not overlap each other; shifted or cross-axis aliasing is unsupported.
+Both SIMD and scalar kernels snapshot each point or vector block before writing,
+and tests compare in-place output and guards with the out-of-place result. It does not validate that the caller's matrix is an orthonormal rotation, allocate buffers, parallelize, or include transfer/conversion costs. No CUDA path is included in this version.
 
 ## Attribution
 
