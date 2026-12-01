@@ -51,6 +51,10 @@ void verify(rigid::Kernel k) {
             fill(input, off, n);
             for (const auto& t : {Rotate90, Dense}) {
                 k(read(input, off), write(output, off), n, t);
+                auto in_place = input;
+                for (auto& axis : in_place) axis.push_back(Guard);
+                k(read(in_place, off), write(in_place, off), n, t);
+                check(in_place == output, "in-place output or guards differ");
                 for (unsigned r = 0; r < 3; ++r) {
                     const auto& v = output[r];
                     for (std::size_t i = 0; i < off; ++i) check(v[i] == Guard, "leading guard overwritten");
